@@ -1,50 +1,102 @@
-# Welcome to your Expo app 👋
+# Daily Routine & Task Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native Expo app designed for managing daily routines and tasks with offline functionality, visual progress tracking, and customizable reminders. The app is modular, offline-first, and fully functional for personal productivity tracking.
 
-## Get started
+## Features
 
-1. Install dependencies
+1. **Dashboard**
+   - Displays today’s morning and night routines with completion toggles.
+   - Shows today’s tasks with toggles for marking them complete.
+   - Visual representation of task completion percentage.
+   - Tracks completed morning and night routines.
 
-   ```bash
-   npm install
-   ```
+2. **Routine Management**
+   - Separate management for morning and night routines.
+   - Add, edit, or delete routines.
+   - Toggle routines as completed.
 
-2. Start the app
+3. **Task Management**
+   - Add tasks with daily, weekly, or monthly recurrence.
+   - Plan tasks up to 7 days in advance.
+   - Mark tasks as completed.
 
-   ```bash
-   npx expo start
-   ```
+4. **Profile Management**
+   - Set user name and customize reminder times.
+   - Schedule offline local notifications.
 
-In the output, you'll find options to open the app in a
+5. **Offline Local Notifications**
+   - Daily reminders for routines and tasks.
+   - Customizable notification times.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+6. **Data Export**
+   - Export all app data as a JSON file for backups or transfers.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+7. **UI & Styling**
+   - Clean, responsive interface using NativeWind (Tailwind for React Native).
+   - Modular components for better organization.
 
-## Get a fresh project
+8. **Offline-First Design**
+   - Entire app works offline with local data storage.
 
-When you're ready, run:
+## Project Structure
 
-```bash
-npm run reset-project
+```
+RoutineTasksApp
+├── src
+│   ├── components
+│   │   ├── DashboardCard.tsx
+│   │   ├── RoutineForm.tsx
+│   │   ├── RoutineList.tsx
+│   │   ├── TaskForm.tsx
+│   │   └── TaskList.tsx
+│   ├── screens
+│   │   ├── Dashboard.tsx
+│   │   ├── RoutineScreen.tsx
+│   │   ├── TasksScreen.tsx
+│   │   └── ProfileScreen.tsx
+│   ├── storage
+│   │   ├── routineStorage.ts
+│   │   ├── taskStorage.ts
+│   │   ├── profileStorage.ts
+│   │   └── exportData.ts
+│   ├── utils
+│   │   └── notifications.ts
+│   └── App.tsx
+├── package.json
+├── README.md
+└── app.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Installation
 
-## Learn more
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd RoutineTasksApp
+   ```
 
-To learn more about developing your project with Expo, look at the following resources:
+2. Install dependencies:
+   ```bash
+   npm install
+   expo install
+   ```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+3. Run the app:
+   ```bash
+   expo start
+   ```
 
-## Join the community
+## Usage
 
-Join our community of developers creating universal apps.
+- **Dashboard**: View today’s routines, tasks, and completion percentages.
+- **Routine Management**: Add/edit morning and night routines.
+- **Task Management**: Add/edit daily/weekly/monthly tasks.
+- **Profile Management**: Set name and reminder times.
+- **Data Export**: Save all app data as JSON.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Future Enhancements
+
+- Push notifications for overdue tasks.
+- Dark mode support.
+- Sync across multiple devices via cloud storage.
+- Gamification for streaks.
